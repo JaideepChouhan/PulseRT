@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="docs/images/banner.svg" alt="PulseRT" width="100%"/>
+<img src="assets/banner.svg" alt="PulseRT" width="100%"/>
 
 <br/>
 
-[![Firmware](https://img.shields.io/badge/firmware-FreeRTOS%20on%20AVR-00e5a0?style=for-the-badge)](docs/RTOS_DESIGN.md)
-[![Edge](https://img.shields.io/badge/edge-Raspberry%20Pi%204-c51a4a?style=for-the-badge&logo=raspberrypi&logoColor=white)](docs/HARDWARE.md)
-[![Python](https://img.shields.io/badge/python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](bridge/)
-[![OS](https://img.shields.io/badge/Ubuntu-24.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](docs/HARDWARE.md)
-[![Next](https://img.shields.io/badge/next-ROS%202%20Jazzy-22314E?style=for-the-badge&logo=ros&logoColor=white)](docs/FUTURE_ROS2_SLAM.md)
+[![Firmware](https://img.shields.io/badge/firmware-FreeRTOS%20on%20AVR-00e5a0?style=for-the-badge)](docs/build/RTOS_DESIGN.md)
+[![Edge](https://img.shields.io/badge/edge-Raspberry%20Pi%204-c51a4a?style=for-the-badge&logo=raspberrypi&logoColor=white)](docs/build/HARDWARE.md)
+[![Python](https://img.shields.io/badge/python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-quick-start)
+[![OS](https://img.shields.io/badge/Ubuntu-24.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](docs/build/HARDWARE.md)
+[![Next](https://img.shields.io/badge/next-ROS%202%20Jazzy-22314E?style=for-the-badge&logo=ros&logoColor=white)](docs/build/FUTURE_ROS2_SLAM.md)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 
 ### A tracked robot whose RTOS you can *watch breathe*.
@@ -71,8 +71,8 @@ Kill the browser, the Pi, or the USB cable. The tracks stop within 500 ms on the
 
 <div align="center">
 
-<!-- Replace with your real captures. See docs/images/README.md for the capture checklist. -->
-<img src="docs/images/demo.gif" alt="PulseRT driving demo" width="720"/>
+<!-- Replace with your real captures. Add your captures to assets/ using the file names below. -->
+<img src="assets/demo.gif" alt="PulseRT driving demo" width="720"/>
 
 *Driving the tracked robot from a phone while the dashboard shows the scheduler live.*
 
@@ -80,7 +80,7 @@ Kill the browser, the Pi, or the USB cable. The tracks stop within 500 ms on the
 
 | 🤖 The robot | 📊 The dashboard | 🔌 Failure injection |
 |:---:|:---:|:---:|
-| <img src="docs/images/robot.jpg" width="260" alt="Tracked robot"/> | <img src="docs/images/dashboard.png" width="260" alt="Dashboard"/> | <img src="docs/images/unplug.gif" width="260" alt="Unplug test"/> |
+| <img src="assets/robot.jpg" width="260" alt="Tracked robot"/> | <img src="assets/dashboard.png" width="260" alt="Dashboard"/> | <img src="assets/unplug.gif" width="260" alt="Unplug test"/> |
 | Tracked chassis, UNO + MPU-9250 + Pi 4 | Attitude, stack HWM, CPU share, jitter | USB pulled → tracks stop → `STALE` badge |
 
 ---
@@ -88,7 +88,7 @@ Kill the browser, the Pi, or the USB cable. The tracks stop within 500 ms on the
 ## 🏗 Architecture
 
 <div align="center">
-<img src="docs/images/architecture.svg" alt="Architecture" width="100%"/>
+<img src="assets/architecture.svg" alt="Architecture" width="100%"/>
 </div>
 
 ```mermaid
@@ -130,16 +130,16 @@ sequenceDiagram
 
 | | Feature | Where |
 |---|---|---|
-| ⏱ | FreeRTOS on a **2 KB SRAM** ATmega328P, 6 tasks, **static allocation only** | [`firmware/`](firmware/) · [design](docs/RTOS_DESIGN.md) |
-| 🧭 | **100 Hz 9-DOF** IMU (MPU-9250 + AK8963) with gyro-bias calibration | [`firmware/imu.cpp`](firmware/) |
-| 📦 | Custom **framed binary protocol**, CRC-16/CCITT, resync, versioned types | [protocol](docs/PROTOCOL.md) |
-| 🩺 | **Live RTOS vitals**: CPU share, stack HWM, queue fill, jitter, resets | [`firmware/health.cpp`](firmware/) |
-| 🐕 | Two-layer safety: **command watchdog** in `MotorTask` + AVR hardware WDT | [design](docs/RTOS_DESIGN.md#safety-layers) |
-| 🌉 | **asyncio bridge** with backpressure coalescing and auto-reconnect | [`bridge/`](bridge/) |
-| 🖥 | **No-build dashboard** (vanilla JS + Chart.js), phone-friendly joystick | [`console/`](console/) |
-| 🧮 | Madgwick attitude estimation on the Pi (keeps the AVR float-free) | [`bridge/attitude.py`](bridge/) |
-| ⚙️ | `systemd` services: robot boots, bridge and dashboard start automatically | [`deploy/`](deploy/) |
-| 📏 | Measured jitter, latency, stack and CPU numbers with raw data | [measurements](docs/MEASUREMENTS.md) |
+| ⏱ | FreeRTOS on a **2 KB SRAM** ATmega328P, 6 tasks, **static allocation only** | `firmware/` · [design](docs/build/RTOS_DESIGN.md) |
+| 🧭 | **100 Hz 9-DOF** IMU (MPU-9250 + AK8963) with gyro-bias calibration | `firmware/imu.cpp` |
+| 📦 | Custom **framed binary protocol**, CRC-16/CCITT, resync, versioned types | [protocol](docs/build/PROTOCOL.md) |
+| 🩺 | **Live RTOS vitals**: CPU share, stack HWM, queue fill, jitter, resets | `firmware/health.cpp` |
+| 🐕 | Two-layer safety: **command watchdog** in `MotorTask` + AVR hardware WDT | [design](docs/build/RTOS_DESIGN.md#safety-layers) |
+| 🌉 | **asyncio bridge** with backpressure coalescing and auto-reconnect | `bridge/` |
+| 🖥 | **No-build dashboard** (vanilla JS + Chart.js), phone-friendly joystick | `console/` |
+| 🧮 | Madgwick attitude estimation on the Pi (keeps the AVR float-free) | `bridge/attitude.py` |
+| ⚙️ | `systemd` services: robot boots, bridge and dashboard start automatically | `deploy/` |
+| 📏 | Measured jitter, latency, stack and CPU numbers with raw data | [measurements](docs/build/MEASUREMENTS.md) |
 
 **Coming next:** wheel encoders + on-MCU speed PID, **ROS 2 Jazzy**, LiDAR SLAM, then visual SLAM.
 See [Roadmap](#-roadmap).
@@ -157,7 +157,7 @@ See [Roadmap](#-roadmap).
 | **Raspberry Pi 4 Model B, 4 GB** | Edge gateway | Ubuntu 24.04 LTS (aarch64), on the robot |
 | **Battery + buck converter** | Power | Motors and Pi on separate regulated rails |
 
-Full wiring, power and safety notes: **[docs/HARDWARE.md](docs/HARDWARE.md)**.
+Full wiring, power and safety notes: **[docs/build/HARDWARE.md](docs/build/HARDWARE.md)**.
 
 ---
 
@@ -173,13 +173,13 @@ Full wiring, power and safety notes: **[docs/HARDWARE.md](docs/HARDWARE.md)**.
 | Idle | 0 | — | `sleep_mode()` |
 
 Rate-monotonic analysis, memory budget and the priority-inversion experiment live in
-**[docs/RTOS_DESIGN.md](docs/RTOS_DESIGN.md)**.
+**[docs/build/RTOS_DESIGN.md](docs/build/RTOS_DESIGN.md)**.
 
 ---
 
 ## ⚡ Quick start
 
-> Assumes the robot is assembled. See [HARDWARE.md](docs/HARDWARE.md) first if not.
+> Assumes the robot is assembled. See [HARDWARE.md](docs/build/HARDWARE.md) first if not.
 
 ### 1 · Flash the MCU (from the Pi or your laptop)
 
@@ -224,7 +224,7 @@ Drag the joystick. Release to stop. **CAL** recalibrates the gyro (tracks halt ~
 
 ## 📊 Results
 
-Targets come from the design; **measured** values come from [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md)
+Targets come from the design; **measured** values come from [`docs/build/MEASUREMENTS.md`](docs/build/MEASUREMENTS.md)
 with raw CSVs in `docs/measurements/`. Fill the right column from your own captures.
 
 | Metric | Target | Measured |
@@ -248,23 +248,23 @@ with raw CSVs in `docs/measurements/`. Fill the right column from your own captu
 ```text
 PulseRT/
 ├── README.md
-├── GUIDE.md                 ← step-by-step build guide (start here to build it)
 ├── LICENSE
-├── firmware/                ← Arduino sketch + FreeRTOS tasks (C/C++)
-├── bridge/                  ← Pi asyncio bridge, protocol parser, pytest suite
-├── console/                 ← Browser dashboard (no build step)
-├── deploy/                  ← systemd units, udev rule
-├── tools/                   ← jitter / latency loggers, capture helpers
-└── docs/
-    ├── ROADMAP.md
-    ├── HARDWARE.md
-    ├── PROTOCOL.md
-    ├── RTOS_DESIGN.md
-    ├── MEASUREMENTS.md
-    ├── FUTURE_ROS2_SLAM.md
-    ├── INTERVIEW_PREP.md
-    ├── learning/            ← embedded + RTOS + robotics study material
-    └── images/
+├── assets/                      ← banner, architecture diagram, demo media
+├── docs/
+│   ├── build/                   ← how to build it
+│   │   ├── GUIDE.md             ← phase-by-phase plan (start here)
+│   │   ├── ROADMAP.md
+│   │   ├── HARDWARE.md
+│   │   ├── PROTOCOL.md
+│   │   ├── RTOS_DESIGN.md
+│   │   ├── MEASUREMENTS.md
+│   │   └── FUTURE_ROS2_SLAM.md
+│   └── learning/                ← study modules 1-6 + interview prep
+├── firmware/                    ← Arduino sketch + FreeRTOS tasks   (added as you build)
+├── bridge/                      ← Pi asyncio bridge + pytest suite   (added as you build)
+├── console/                     ← browser dashboard                  (added as you build)
+├── deploy/                      ← systemd units, udev rule           (added as you build)
+└── tools/                       ← jitter / latency loggers           (added as you build)
 ```
 
 ---
@@ -273,15 +273,15 @@ PulseRT/
 
 | Doc | What you will find |
 |---|---|
-| [GUIDE.md](GUIDE.md) | Phase-by-phase build instructions, acceptance gates, troubleshooting |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Timeline, milestones, what is done and what is next |
-| [docs/HARDWARE.md](docs/HARDWARE.md) | Bill of materials, wiring, power, safety |
-| [docs/PROTOCOL.md](docs/PROTOCOL.md) | Wire format with verified test vectors |
-| [docs/RTOS_DESIGN.md](docs/RTOS_DESIGN.md) | Tasks, scheduling analysis, memory, safety layers |
-| [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md) | How every number was captured |
-| [docs/FUTURE_ROS2_SLAM.md](docs/FUTURE_ROS2_SLAM.md) | ROS 2 Jazzy and SLAM on a Pi 4: what fits, what doesn't |
+| [GUIDE.md](docs/build/GUIDE.md) | Phase-by-phase build instructions, acceptance gates, troubleshooting |
+| [docs/build/ROADMAP.md](docs/build/ROADMAP.md) | Timeline, milestones, what is done and what is next |
+| [docs/build/HARDWARE.md](docs/build/HARDWARE.md) | Bill of materials, wiring, power, safety |
+| [docs/build/PROTOCOL.md](docs/build/PROTOCOL.md) | Wire format with verified test vectors |
+| [docs/build/RTOS_DESIGN.md](docs/build/RTOS_DESIGN.md) | Tasks, scheduling analysis, memory, safety layers |
+| [docs/build/MEASUREMENTS.md](docs/build/MEASUREMENTS.md) | How every number was captured |
+| [docs/build/FUTURE_ROS2_SLAM.md](docs/build/FUTURE_ROS2_SLAM.md) | ROS 2 Jazzy and SLAM on a Pi 4: what fits, what doesn't |
 | [docs/learning/](docs/learning/README.md) | Embedded fundamentals → RTOS → sensors → motors → Linux → ROS 2 |
-| [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md) | Questions this project lets you answer with evidence |
+| [docs/learning/INTERVIEW_PREP.md](docs/learning/INTERVIEW_PREP.md) | Questions this project lets you answer with evidence |
 
 ---
 
@@ -297,7 +297,7 @@ PulseRT/
 - [ ] **2D LiDAR SLAM** (`slam_toolbox`)
 - [ ] **Visual SLAM / visual odometry** (offloaded to a laptop if the Pi 4 runs out of headroom)
 
-Detailed plan: [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/FUTURE_ROS2_SLAM.md](docs/FUTURE_ROS2_SLAM.md).
+Detailed plan: [docs/build/ROADMAP.md](docs/build/ROADMAP.md) and [docs/build/FUTURE_ROS2_SLAM.md](docs/build/FUTURE_ROS2_SLAM.md).
 
 ---
 
